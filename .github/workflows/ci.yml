@@ -1,0 +1,306 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python3 -m pip install -r requirements.txt
+
+      - name: Compile every Python file
+        run: |
+          find . -name '*.py' -not -path './.git/*' -not -path './.venv/*' -print0 \
+            | xargs -0 python3 -m py_compile
+
+      - name: Validate every YAML file
+        run: |
+          python3 -m pip install pyyaml
+          python3 - <<'EOF'
+          import glob, sys, yaml
+          bad = []
+          # The ** glob skips hidden directories, so .github needs its
+          # own pattern — otherwise the workflow files themselves are
+          # never validated.
+          patterns = ['**/*.yml', '**/*.yaml',
+                      '.github/**/*.yml', '.github/**/*.yaml']
+          paths = sorted({p for pat in patterns
+                          for p in glob.glob(pat, recursive=True)})
+          for path in paths:
+              if '.git/' in path or '.venv/' in path:
+                  continue
+              try:
+                  with open(path) as f:
+                      yaml.safe_load(f)
+              except yaml.YAMLError as exc:
+                  bad.append((path, exc))
+          if bad:
+              for path, exc in bad:
+                  print(f'{path}: {exc}')
+              sys.exit(1)
+          print(f'All {len(paths)} YAML files are valid.')
+          EOF
+
+      - name: Syntax-check every shell script
+        run: |
+          find . -name '*.sh' -not -path './.git/*' -print0 \
+            | xargs -0 -n1 bash -n
+          # The hooks have no .sh extension, so the find
+          # above misses them — check them explicitly.
+          bash -n labs/04-hooks-automation/hooks/pre-commit \
+            labs/04-hooks-automation/hooks/commit-msg \
+            labs/04-hooks-automation/hooks/pre-push
+
+      - name: ShellCheck every shell script
+        run: |
+          if ! command -v shellcheck >/dev/null; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck
+          fi
+          find . -name '*.sh' -not -path './.git/*' -print0 \
+            | xargs -0 shellcheck --severity=warning
+          shellcheck --severity=warning labs/04-hooks-automation/hooks/*
+
+      - name: Run the repo tests (wiki links, lab structure, tangle)
+        run: |
+          PYTHONDONTWRITEBYTECODE=1 python3 -m pytest tests/ -v -p no:cacheprovider
+
+      - name: Configure git identity for the drills
+        run: |
+          git config --global user.name "CI"
+          git config --global user.email "ci@example.com"
+          git config --global init.defaultBranch main
+
+      - name: Lab 01 drill — a commit lands with the right message
+        run: |
+          bash tools/tangle-generator.sh --clean lab01-drill
+          cd lab01-drill
+          git switch -c feature/checklist
+          printf '# Packing checklist\n\n- tent\n' > PACKING.md
+          git add PACKING.md
+          git commit -m "Add packing checklist"
+          git switch main
+          git merge feature/checklist
+          git log --format=%s | grep -q "Add packing checklist"
+          test "$(git log --oneline | wc -l)" = "2"
+          git branch -d feature/checklist
+          echo "Lab 01 drill passed."
+
+      - name: Lab 02 drill — a rebase produces linear history
+        run: |
+          bash tools/tangle-generator.sh --clean lab02-drill
+          cd lab02-drill
+          git switch -c feature/notes
+          printf 'trip notes\n' > NOTES.md
+          git add NOTES.md
+          git commit -m "Add trip notes"
+          git switch main
+          echo "Built by CI." >> README.md
+          git add README.md
+          git commit -m "Add builder credit to README"
+          git switch feature/notes
+          git rebase main
+          # Linear: no merge commits anywhere in the log.
+          test -z "$(git log --merges --format=%H)"
+          # The branch is directly ahead of main now.
+          git merge-base --is-ancestor main feature/notes
+          git switch main
+          git merge feature/notes
+          test "$(git log --merges --format=%H | wc -l)" = "0"
+          echo "Lab 02 drill passed."
+
+      - name: Lab 03 drill — a scripted two-clone collision
+        run: |
+          mkdir lab03-drill && cd lab03-drill
+          git init -q --bare remote.git
+          git clone -q remote.git a
+          cd a
+          git config user.name "CI"
+          git config user.email "ci@example.com"
+          printf 'one\n' > file.txt
+          git add file.txt
+          git commit -qm "Add first line"
+          git push -q -u origin main
+          cd ..
+          git clone -q remote.git b
+          cd a
+          printf 'two from A\n' >> file.txt
+          git add file.txt
+          git commit -qm "Edit from A"
+          git push -q origin main
+          cd ../b
+          git config user.name "CI"
+          git config user.email "ci@example.com"
+          printf 'two from B\n' >> file.txt
+          git add file.txt
+          git commit -qm "Edit from B"
+          # B's push is rejected: A moved main first.
+          if git push origin main 2>/dev/null; then
+            echo "B's push should have been rejected."
+            exit 1
+          fi
+          # The pull collides on the same line: markers appear.
+          git pull --no-rebase origin main 2>/dev/null || true
+          grep -q '<<<<<<<' file.txt
+          echo "Conflict markers present, as expected."
+          # Resolve by hand, keeping both lines, then push.
+          printf 'one\ntwo from A\ntwo from B\n' > file.txt
+          git add file.txt
+          git commit -qm "Merge branch 'main' of remote"
+          git push -q origin main
+          test -z "$(git grep -l '<<<<<<<' -- . || true)"
+          grep -q "two from A" file.txt
+          grep -q "two from B" file.txt
+          echo "Lab 03 drill passed."
+
+      - name: Lab 04 drill — hooks block the bad commit, pass the good one
+        run: |
+          bash tools/tangle-generator.sh --clean lab04-drill
+          cd lab04-drill
+          git init -q --bare ../lab04-remote.git
+          git remote add origin ../lab04-remote.git
+          bash ../labs/04-hooks-automation/install-hooks.sh .
+          # A lazy message is refused.
+          echo "stove" >> pack-notes.txt
+          git add pack-notes.txt
+          if git commit -m "wip" 2>/dev/null; then
+            echo "commit-msg hook should have blocked 'wip'."
+            exit 1
+          fi
+          # Trailing whitespace is refused.
+          git reset -q
+          printf 'tent   \n' >> trail.txt
+          git add trail.txt
+          if git commit -m "Add trail file" 2>/dev/null; then
+            echo "pre-commit hook should have blocked trailing whitespace."
+            exit 1
+          fi
+          git reset -q
+          rm -f trail.txt
+          # A proper commit passes.
+          git add pack-notes.txt
+          git commit -m "Add packing notes file"
+          # A broken test blocks the push.
+          python3 - <<'EOF'
+          text = open("app.py", encoding="utf-8").read()
+          old = "    for item in items:\n        if item[\"name\"] == name:"
+          assert text.count(old) == 1
+          open("app.py", "w", encoding="utf-8").write(
+              text.replace(old, "    for item in items:\n        if True:"))
+          EOF
+          git add app.py
+          git commit -qm "Break remove item on purpose"
+          if git push origin main 2>/dev/null; then
+            echo "pre-push hook should have blocked the broken push."
+            exit 1
+          fi
+          git revert --no-edit HEAD >/dev/null
+          git push -q origin main
+          echo "Lab 04 drill passed."
+
+      - name: Lab 05 drill — merge strategies against a local bare remote
+        # The GitHub PR web-UI flow (opening a PR in the
+        # browser, reviewing in the browser) cannot be
+        # verified in CI without a learner account. What
+        # CI can verify is what each merge strategy does
+        # to history — the part of Lab 05 that is pure
+        # git. The PR flow itself is verified by the
+        # learner doing it in the lab.
+        run: |
+          mkdir lab05-drill && cd lab05-drill
+          git init -q --bare remote.git
+          git clone -q remote.git work
+          cd work
+          git config user.name "CI"
+          git config user.email "ci@example.com"
+          printf 'one\n' > file.txt
+          git add file.txt
+          git commit -qm "Add first line"
+          git push -q -u origin main
+          git switch -qc feature/three
+          printf 'two\n' >> file.txt
+          git add file.txt
+          git commit -qm "Add second line"
+          printf 'three\n' >> file.txt
+          git add file.txt
+          git commit -qm "Add third line"
+          git push -q -u origin feature/three
+          git switch -q main
+          # Merge: a merge commit joins the branch.
+          git merge --no-ff feature/three -m "Merge branch 'feature/three'"
+          test "$(git log --merges --format=%H | wc -l)" = "1"
+          test "$(git log --format=%s | grep -c 'Add ')" = "3"
+          # Squash: one commit, no merge commit.
+          git reset -q --hard origin/main
+          git merge --squash feature/three
+          git commit -qm "Add second and third lines"
+          test "$(git log --merges --format=%H | wc -l)" = "0"
+          test "$(git log --oneline | wc -l)" = "2"
+          test "$(git log --format=%s -1)" = "Add second and third lines"
+          # Rebase: straight line, every commit preserved.
+          git reset -q --hard origin/main
+          git rebase -q main feature/three
+          git switch -q main
+          git merge --ff-only feature/three
+          test "$(git log --merges --format=%H | wc -l)" = "0"
+          test "$(git log --oneline | wc -l)" = "3"
+          git log --format=%s | grep -q "Add second line"
+          git log --format=%s | grep -q "Add third line"
+          echo "Lab 05 drill passed."
+
+      - name: Lab 06 drill — a lost commit comes back from the reflog
+        run: |
+          bash tools/tangle-generator.sh lab06-drill
+          cd lab06-drill
+          # The lost commit is in no branch — but it is in the reflog.
+          test -z "$(git log --all --format=%s | grep 'dry-run' || true)"
+          LOST="$(git log -g --format='%H %s' | grep 'dry-run' | tail -1 | cut -d' ' -f1)"
+          test -n "$LOST"
+          git checkout -q main
+          git cherry-pick "$LOST"
+          git log --format=%s | grep -q 'dry-run'
+          # Revert the bad commit on shared history, then the tests pass.
+          BAD="$(git log main --format='%H %s' | grep ' Fix list ordering$' | head -1 | cut -d' ' -f1)"
+          git revert --no-edit "$BAD" >/dev/null
+          git log --format=%s | grep -q 'Revert "Fix list ordering"'
+          python3 -m pytest -q -p no:cacheprovider test_app.py
+          # Reset, stash, and cherry-pick on a scratch branch.
+          # README.md is tracked here, so the stash has
+          # something to park — an untracked file would
+          # not be stashed without --include-untracked.
+          git switch -qc scratch/undo
+          echo "scratch" >> README.md
+          git stash push -m "scratch work"
+          test -z "$(git status --porcelain)"
+          git stash pop
+          test -n "$(git status --porcelain)"
+          git restore README.md
+          git switch -q main
+          git branch -D scratch/undo
+          echo "Lab 06 drill passed."
+
+      - name: Capstone drill — verify fails on tangled, passes on fixed
+        run: |
+          bash labs/capstone/break-it.sh capstone-tangled
+          # verify.sh must FAIL on the fresh tangled repo.
+          if bash labs/capstone/verify.sh capstone-tangled; then
+            echo "verify.sh passed on the tangled repo — it should fail."
+            exit 1
+          fi
+          echo "verify.sh correctly failed on the tangled repo."
+          bash labs/capstone/fix-it.sh capstone-tangled
+          # And PASS on the fixed one.
+          bash labs/capstone/verify.sh capstone-tangled
+          echo "Capstone drill passed."

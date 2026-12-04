@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# pre-commit — run before every commit is created.
+#
+# Two checks, both cheap enough to run on every
+# commit:
+#
+#   1. No trailing whitespace in the staged changes
+#      (git's own --check).
+#   2. Every staged Python file compiles.
+#
+# Either failure blocks the commit. The point is
+# not to be clever — it is to catch the mistake
+# while the fix is still one command away, instead
+# of after the push, when it is a revert.
+#
+# What hooks cannot do: they cannot stop a bad
+# commit from being made with --no-verify, and they
+# cannot run on anyone else's machine until that
+# machine installs them. That is why Lab 04 keeps
+# them in the repo and installs them with
+# install-hooks.sh instead of hiding them in .git.
+set -uo pipefail
+
+if ! git diff --cached --check; then
+  echo "pre-commit: trailing whitespace in staged changes (see above)." >&2
+  echo "Fix it, stage the fix, and commit again." >&2
+  exit 1
+fi
+
+STAGED_PY="$(git diff --cached --name-only --diff-filter=ACM -- '*.py')"
+if [[ -n "$STAGED_PY" ]]; then
+  while IFS= read -r file; do
+    if ! PYTHONDONTWRITEBYTECODE=1 python3 -m py_compile "$file"; then
+      echo "pre-commit: $file does not compile." >&2
+      exit 1
+    fi
+  done <<< "$STAGED_PY"
+fi

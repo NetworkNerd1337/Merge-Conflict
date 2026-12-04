@@ -1,0 +1,7 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Trailhead's own data file — your pack, not the code
+trailhead.json

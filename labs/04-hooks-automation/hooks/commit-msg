@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# commit-msg — check the commit message before the
+# commit is created. $1 is the file holding the
+# message.
+#
+# The format this repo uses: an imperative subject,
+# starting with a capital letter, 10 to 72
+# characters, no trailing period. So "Add weight
+# field to items" passes and "wip" does not.
+#
+# Merge commits ("Merge branch ...") and revert
+# commits ("Revert ...") already follow the rule,
+# so they pass unchanged. fixup! and squash!
+# commits are git's own conventions for Lab 05 —
+# they pass too, because blocking them would break
+# the rebase workflow that consumes them.
+set -uo pipefail
+
+SUBJECT="$(head -n 1 "$1")"
+LEN="${#SUBJECT}"
+
+case "$SUBJECT" in
+  fixup!\ *|squash!\ *) exit 0 ;;
+esac
+
+if ! printf '%s' "$SUBJECT" | grep -Eq '^[A-Z]'; then
+  echo "commit-msg: subject must start with a capital letter: $SUBJECT" >&2
+  exit 1
+fi
+
+if [[ "$LEN" -lt 10 || "$LEN" -gt 72 ]]; then
+  echo "commit-msg: subject must be 10-72 characters (got $LEN): $SUBJECT" >&2
+  exit 1
+fi
+
+case "$SUBJECT" in
+  *.)
+    echo "commit-msg: subject must not end with a period." >&2
+    exit 1
+    ;;
+esac
