@@ -1,7 +1,7 @@
 # The Reference Environment
 
 One starter repo, generated locally by a script
-— no simulators, no mocked merges. The starter
+no simulators, no mocked merges. The starter
 project is trailhead, a tiny Python packing-list
 CLI: `app.py` (about 40 lines), `test_app.py`
 (about 20 lines), and a README. It is small on
@@ -38,27 +38,27 @@ gitGraph
 - **feature/export:** diverged from the starter,
   adds an export command; merges cleanly.
 - **The lost commit:** "Add --dry-run flag",
-  made on a branch that was deleted — in no
+  made on a branch that was deleted, in no
   branch, recoverable from the reflog.
 
 The generator is deterministic: fixed author,
 committer, and timestamps, so repeated runs
 produce the same history. With `--clean` it
-builds just the starter commit — the clean
+builds just the starter commit; the clean
 starting point Labs 00 and 01 use.
 
 ## Why real Git, not a sandbox
 
 The whole point of the series is the muscle
-memory of resolving a conflict for real —
+memory of resolving a conflict for real,
 reading markers, choosing sides, testing the
 merge. A fake merge teaches none of it. Git is
 already on the learner's machine; the labs just
 give it something real to chew on.
 
-Labs 00–04 and 06 work fully offline against
+Labs 00 to 04 and 06 work fully offline against
 local repos. Labs 05 and the capstone run
-against the learner's own real GitHub repo — a
+against the learner's own real GitHub repo; a
 free account is the only account needed.
 
 ## The tools
@@ -74,4 +74,4 @@ free account is the only account needed.
 Full steps are in
 [labs/00-setup/README.md](https://github.com/NetworkNerd1337/Merge-Conflict/blob/main/labs/00-setup/README.md).
 
-Next: [Lab 00 — Setup](Lab-00-Setup)
+Next: [Lab 00: Setup](Lab-00-Setup)

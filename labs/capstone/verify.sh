@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# verify.sh — prove a tangled trailhead repo is fixed.
+# verify.sh, prove a tangled trailhead repo is fixed.
 #
 # Usage: bash labs/capstone/verify.sh [repo-dir]
 #
@@ -41,7 +41,7 @@ check() {
 
 run_pytest() {
   if ! python3 -m pytest --version >/dev/null 2>&1; then
-    echo "pytest is not installed — see Lab 00, check 10."
+    echo "pytest is not installed, see Lab 00, check 10."
     return 1
   fi
   PYTHONDONTWRITEBYTECODE=1 \
@@ -64,7 +64,7 @@ check "working tree is clean" bash -c \
 check "no conflict markers in tracked files" bash -c \
   '! git grep -q "<<<<<<<" -- .'
 
-# 4. The tests pass — the bad commit is really gone,
+# 4. The tests pass, the bad commit is really gone,
 # not just reverted on paper.
 check "pytest passes" run_pytest
 

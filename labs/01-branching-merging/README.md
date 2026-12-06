@@ -1,9 +1,9 @@
-# Lab 01 — Branching & Merging
+# Lab 01: Branching & Merging
 
 ## Goal
 
-Understand what a branch actually is — a cheap
-pointer to a commit, not a copy of the code — and
+Understand what a branch actually is (a cheap
+pointer to a commit, not a copy of the code) and
 merge one three ways: fast-forward, merge commit,
 and a real conflict you resolve by hand. By the
 end you can read `git log --graph` and say, for
@@ -35,7 +35,7 @@ Expected output:
 b778995 Add trailhead packing-list CLI
 ```
 
-Same history as `main` — the new branch points
+Same history as `main`; the new branch points
 at the same commit `main` points at. Now add a
 commit on the branch only:
 
@@ -87,7 +87,7 @@ Fast-forward
 ```
 
 `Fast-forward` is the keyword. No merge commit
-was created — `main` now points at the same
+was created, `main` now points at the same
 commit the branch did. Confirm:
 
 ```bash
@@ -102,7 +102,7 @@ git branch -d feature/checklist
 ```
 
 Git only lets `-d` delete a branch that is fully
-merged. That is a safety rail, not a nuisance —
+merged. That is a safety rail, not a nuisance,
 Lab 02 shows what `-D` does when you override it.
 
 ## 3. A real merge commit
@@ -151,7 +151,7 @@ Merge made by the 'ort' strategy.
 ```
 
 No `Fast-forward` this time. Git created a
-merge commit — a commit with two parents — to
+merge commit (a commit with two parents) to
 record that two lines of work came together:
 
 ```bash
@@ -183,7 +183,7 @@ git branch -d feature/usage-note
 
 ## 4. Your first real conflict
 
-Same file, same lines, different words — Git
+Same file, same lines, different words. Git
 cannot decide for you, and it will not guess:
 
 ```bash
@@ -246,12 +246,12 @@ Trailhead is a packing-list CLI. Pack light, hike far.
 ```
 
 Three parts: `<<<<<<< HEAD` marks the start of
-your side (the branch you are on — `main`), the
+your side (the branch you are on, `main`), the
 `=======` line divides it from their side, and
 `>>>>>>> feature/tagline` marks the end. Your job
 is to write the line the file should actually
 have, and delete all three markers. Neither side
-is wrong — keep both sentences:
+is wrong, keep both sentences:
 
 ```text
 Trailhead is a packing-list CLI. Your pack, your rules. Pack light, hike far.
@@ -267,7 +267,7 @@ git commit
 ```
 
 `git commit` with no message opens your editor
-with a merge message already filled in — keep
+with a merge message already filled in, keep
 it, save, and close. Then check the graph:
 
 ```bash
@@ -275,12 +275,12 @@ git log --oneline --graph --all
 python3 -m pytest -q test_app.py
 ```
 
-The tests pass — the merge changed a README
+The tests pass, the merge changed a README
 line, not code, but run them anyway. That habit
 is the whole of Lab 03's rule: resolve, test,
 then commit the merge. Here the order is
 resolve, stage, test, commit; the point is the
-same — the merge commit should never be the
+same, the merge commit should never be the
 moment you discover the merge was wrong.
 
 Clean up:
@@ -310,18 +310,18 @@ git branch -d feature/tagline
 ## Troubleshooting
 
 - **"Already up to date" when you expected a
-  merge** — the branch is already an ancestor of
+  merge**, the branch is already an ancestor of
   your branch. You merged it already, or you are
   on the wrong branch. Check `git branch --show-current`.
 - **The merge opened an editor and you are stuck
-  in vim** — press `Esc`, type `:wq`, press
+  in vim**: press `Esc`, type `:wq`, press
   `Enter`. Or set your editor to something you
   know: `git config --global core.editor "nano"`.
 - **You resolved the file but `git commit` says
-  nothing to commit** — you forgot `git add
+  nothing to commit**, you forgot `git add
   README.md`. Until the file is staged, Git still
   counts it as unresolved.
-- **You want out of the merge entirely** —
+- **You want out of the merge entirely**,
   `git merge --abort`. The repo returns to the
   state before `git merge`, including your
   uncommitted work (if the merge had not touched
@@ -334,4 +334,4 @@ git branch -d feature/tagline
 - [ ] `python3 -m pytest -q test_app.py` reports 4 passed.
 - [ ] `git status` is clean and `git branch` shows only `main`.
 
-Next: [Lab 02 — Rebasing & Rewriting](../02-rebasing-rewriting/README.md)
+Next: [Lab 02: Rebasing & Rewriting](../02-rebasing-rewriting/README.md)

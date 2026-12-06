@@ -36,7 +36,7 @@ like a merge conflict, `git add` the file, then
 [Lab 02](Lab-02-Rebasing-and-Rewriting).
 
 **The hooks do not run at all.** Check
-`git config --get core.hooksPath` — it must
+`git config --get core.hooksPath`, it must
 print `.githooks`. If it prints nothing, run
 `install-hooks.sh` again. See
 [Lab 04](Lab-04-Hooks-and-Automation).
@@ -44,7 +44,7 @@ print `.githooks`. If it prints nothing, run
 **A hook blocks a commit you need to make right
 now.** Fix the problem the hook found. If you
 are certain the hook is wrong, bypass it once
-with `--no-verify` — and then fix the hook. See
+with `--no-verify`, and then fix the hook. See
 [Lab 04](Lab-04-Hooks-and-Automation).
 
 **Push after rebase rejected.** The branch has
@@ -53,7 +53,7 @@ new hashes. Use `--force-with-lease`, not
 and [Lab 06](Lab-06-Undoing-and-Recovery).
 
 **`git reset --hard` deleted work you wanted.**
-Check `git reflog` immediately — the old tip is
+Check `git reflog` immediately, the old tip is
 there until garbage collection runs. See
 [Lab 06](Lab-06-Undoing-and-Recovery).
 

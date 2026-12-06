@@ -1,4 +1,4 @@
-# Capstone — The Repo Is a Mess
+# Capstone: The Repo Is a Mess
 
 ## The scenario
 
@@ -12,7 +12,7 @@ merge cleanly.
 Four things are broken at once, and each one is
 a lab you have already done. Your job: untangle
 it, clean the history, land the work, and prove
-the result — with evidence, not with "it looks
+the result, with evidence, not with "it looks
 better now".
 
 ## 1. Break it
@@ -54,16 +54,16 @@ bash labs/capstone/verify.sh tangled-repo
 It should fail five of its eight checks, and
 tell you which ones. That list is your incident:
 
-1. **The tests fail on main** — the bad commit.
-2. **`feature/packing-weight` is not merged** —
+1. **The tests fail on main**: the bad commit.
+2. **`feature/packing-weight` is not merged**,
    and it cannot merge cleanly.
 3. **`feature/export` is not merged.**
-4. **No revert commit** — the bad commit is
+4. **No revert commit**: the bad commit is
    still the truth on `main`.
 5. **The `--dry-run` commit is nowhere in the
-   log** — it vanished.
+   log**, it vanished.
 
-Do not fix anything yet — diagnose first.
+Do not fix anything yet, diagnose first.
 
 ## 3. Diagnose
 
@@ -83,7 +83,7 @@ git show 9b6f0d2
 
 The commit called "Fix list ordering" replaced
 the name-matching removal with `items.pop()`
-— it removes the last item no matter which
+it removes the last item no matter which
 name you asked for. That is the bad commit.
 
 ```bash
@@ -96,7 +96,7 @@ Empty. Now the reflog:
 git log -g --oneline --grep="dry-run"
 ```
 
-There it is — `HEAD@{3}`. A commit on a branch
+There it is, `HEAD@{3}`. A commit on a branch
 that was deleted. Lab 02 taught you where to
 look.
 
@@ -114,14 +114,14 @@ git status
 git merge --abort
 ```
 
-It conflicts in `README.md` — the capacity
+It conflicts in `README.md`; the capacity
 line against the weights line. The `app.py`
 conflict comes later, in step 3, once the
 dry-run commit is back on `main`: without it,
 `main`'s side of the `add` command has nothing
 for the branch's `--weight` flag to collide
 with. The export branch, by contrast, touches
-lines nothing else touched — it will merge
+lines nothing else touched; it will merge
 cleanly when its turn comes.
 
 ## 4. Fix it, in order
@@ -134,9 +134,9 @@ needs the dry-run flag in place; merge last,
 because the merges are the part that needs the
 other two done.
 
-**Step 1 — Revert the bad commit.** `main` is
+**Step 1: Revert the bad commit.** `main` is
 shared history (treat it as pushed, even
-though this repo is local — the capstone is
+though this repo is local; the capstone is
 graded on the method). Do not reset it, do not
 amend it, do not rewrite it. Revert it:
 
@@ -148,9 +148,9 @@ python3 -m pytest -q test_app.py
 
 The tests pass again. The bad commit is still
 in history, underneath a revert that undoes it.
-That is correct — Lab 06.
+That is correct. Lab 06.
 
-**Step 2 — Recover the lost commit.** Take the
+**Step 2: Recover the lost commit.** Take the
 hash from the reflog, not from the log:
 
 ```bash
@@ -165,7 +165,7 @@ Expected output:
 Would pack tent.
 ```
 
-**Step 3 — Merge the weight branch.** This is
+**Step 3: Merge the weight branch.** This is
 Lab 03, for real:
 
 ```bash
@@ -176,8 +176,8 @@ Three hunks, two files. Resolve each by
 keeping both sides: the capacity limit from
 `main` and the weight field from the branch
 (see Lab 03 section 1 for the exact
-resolutions). Then — before you commit the
-merge — run the tests:
+resolutions). Then (before you commit the
+merge) run the tests:
 
 ```bash
 git add app.py README.md
@@ -188,7 +188,7 @@ git commit
 Five tests pass, including the branch's weight
 test. Only then commit the merge.
 
-**Step 4 — Merge the export branch:**
+**Step 4: Merge the export branch:**
 
 ```bash
 git merge feature/export
@@ -220,12 +220,12 @@ PASS: lost --dry-run commit is on main
 8 passed, 0 failed.
 ```
 
-If any check fails, read what it says — each
+If any check fails, read what it says; each
 one names the problem it found. Fix that
 problem and run it again.
 
 If you are stuck, `fix-it.sh` is the answer
-key — it does the four steps above, in order.
+key, it does the four steps above, in order.
 Use it to check your work, or to reset after a
 wrong turn, not as a substitute for doing the
 steps. The muscle memory is the point.
@@ -234,7 +234,7 @@ steps. The muscle memory is the point.
 bash labs/capstone/fix-it.sh tangled-repo
 ```
 
-(Only on a fresh tangled repo — it refuses to
+(Only on a fresh tangled repo; it refuses to
 run on one that is already fixed.)
 
 ## 6. Write the incident report
@@ -250,36 +250,36 @@ problems and how each was fixed, and what the
 team should do differently. Paste the final
 passing `verify.sh` output as evidence. The
 report is the deliverable that outlives the
-fix — the next person who opens this repo
+fix, the next person who opens this repo
 should learn from it without having to repeat
 it.
 
 ## Troubleshooting
 
-- **The revert conflicts** — it should not on
+- **The revert conflicts**: it should not on
   a fresh tangled repo; the bad commit is the
   tip of `main`. If you merged things first,
   the order got mixed up. Start over with a
   fresh `break-it.sh` and follow the order in
   section 4.
 - **The cherry-pick says the commit is empty**
-  — you already cherry-picked it, or you are
+  you already cherry-picked it, or you are
   on the wrong branch. Check `git log --oneline
   --grep="dry-run"` and `git branch
   --show-current`.
 - **The weight merge has more than three
-  hunks** — you may have merged before
+  hunks**, you may have merged before
   reverting, or cherry-picked onto the wrong
   base. The three hunks are: the `--dry-run`
   flag against `--weight`, the dry-run check
   against the weight call, and the README
   capacity line against the weights line.
 - **`verify.sh` fails on "working tree is
-  clean"** — you have uncommitted changes or
+  clean"**, you have uncommitted changes or
   untracked files in `tangled-repo`. `git status`
   shows what; commit it or remove it.
 - **`verify.sh` fails on "no conflict markers"**
-  — a file still has markers in it. `git grep -n
+  a file still has markers in it. `git grep -n
   '<<<<<<<'` finds them.
 
 ## Check your work

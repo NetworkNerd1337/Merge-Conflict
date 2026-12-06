@@ -1,4 +1,4 @@
-# Lab 02 — Rebasing & Rewriting
+# Lab 02: Rebasing & Rewriting
 
 Move a branch onto newer work with `git rebase`,
 rewrite a messy branch with interactive rebase,
@@ -9,7 +9,7 @@ with the reflog.
 ## The ideas
 
 - **Rebase replays commits.** Same changes,
-  same messages, new hashes — because the parent
+  same messages, new hashes, because the parent
   changed, so the hash changed. History stays
   linear.
 - **Interactive rebase** rewrites a branch
@@ -23,7 +23,7 @@ with the reflog.
   it, do not rebase, amend, or reset it.
 - **The reflog remembers.** A deleted branch's
   commits vanish from `git log` but stay in
-  `git reflog` — and `git log -g` searches it.
+  `git reflog`, and `git log -g` searches it.
 
 ## What you will run
 
@@ -38,4 +38,4 @@ git cherry-pick <hash>
 Full steps and the checklist are in
 [labs/02-rebasing-rewriting/README.md](https://github.com/NetworkNerd1337/Merge-Conflict/blob/main/labs/02-rebasing-rewriting/README.md).
 
-Next: [Lab 03 — Merge Conflicts](Lab-03-Merge-Conflicts)
+Next: [Lab 03: Merge Conflicts](Lab-03-Merge-Conflicts)

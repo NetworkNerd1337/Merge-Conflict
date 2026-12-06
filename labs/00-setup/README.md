@@ -1,4 +1,4 @@
-# Lab 00 — Setup
+# Lab 00: Setup
 
 ## Goal
 
@@ -6,7 +6,7 @@ Git installed and configured, a GitHub account with
 the `gh` CLI authenticated, a clean starter repo on
 your machine, and a first commit pushed to your own
 GitHub repo. Everything after this lab assumes this
-one is done — if a later lab fails in a strange way,
+one is done, if a later lab fails in a strange way,
 come back here and run `check-env.sh` again.
 
 ## Pinned versions
@@ -18,12 +18,12 @@ against, verified when the series was built:
 | --- | --- | --- |
 | Git | **2.56.1** | 2026-11-11 |
 | `gh` CLI | **2.106.1** | 2026-12-04 |
-| Python | 3.12 | — |
-| pytest | 9.2.0 | — |
+| Python | 3.12 | none |
+| pytest | 9.2.0 | none |
 
 Git 2.56.1 is a security release (CVE-2026-111760).
 Your distro almost certainly ships something
-older — Ubuntu 24.04 ships 2.43.0 — and that is
+older (Ubuntu 24.04 ships 2.43.0) and that is
 fine. The labs need Git 2.40 or newer, and
 `check-env.sh` passes anything from 2.40 up, with
 a warning below 2.56.1. Do not fight your package
@@ -45,7 +45,7 @@ something older:
   Xcode command line tools: `xcode-select --install`).
 - **Ubuntu / Debian:** `sudo apt update && sudo apt install git`.
 - **Windows:** install Git for Windows from
-  git-scm.com — it includes Git Bash, which is the
+  git-scm.com, it includes Git Bash, which is the
   shell the labs assume.
 
 Run `git --version` again after installing.
@@ -84,7 +84,7 @@ git config --global init.defaultBranch main
 git config --global core.editor "nano"
 ```
 
-Use whatever editor you like — `vim`, `code
+Use whatever editor you like, `vim`, `code
 --wait`, `nano`. The point is that Git knows
 which one to open; Lab 02's interactive rebase
 opens it, and a missing editor is a confusing
@@ -125,15 +125,15 @@ Logged in to github.com account <your-username>
 ```
 
 If you do not have a GitHub account yet, create
-one first — a free account is all the series
-needs. Labs 00–04 and 06 work fully offline
+one first, a free account is all the series
+needs. Labs 00 to 04 and 06 work fully offline
 against local repos, so you can do most of the
 series before this step, but Lab 05 and the
 capstone need a real remote.
 
 ## 5. Get the lab repo
 
-Clone this series repo (or download it — but
+Clone this series repo (or download it, but
 cloning means you can pull updates later):
 
 ```bash
@@ -166,7 +166,7 @@ PASS: pytest is installed
 
 Two notes on that output. First, if your Git is
 older than 2.56.1 you will see a warning under the
-version check — that is a warning, not a failure,
+version check: that is a warning, not a failure,
 and the check still passes. Second, if pytest is
 missing, install it with `pip install pytest`
 (or `pipx install pytest`); Lab 04's hooks run it.
@@ -174,7 +174,7 @@ missing, install it with `pip install pytest`
 ## 7. Build the clean starter repo
 
 The labs work on a small Python CLI called
-trailhead — a packing-list tool, about 40 lines.
+trailhead, a packing-list tool, about 40 lines.
 The generator script builds it:
 
 ```bash
@@ -189,8 +189,8 @@ Expected output:
 b778995 Add trailhead packing-list CLI
 ```
 
-(The hash is fixed — the generator is
-deterministic — so yours should match exactly.)
+(The hash is fixed (the generator is
+deterministic) so yours should match exactly.)
 
 Look at what you have:
 
@@ -221,7 +221,7 @@ git status
 git add trailhead.json
 ```
 
-Wait — `git status` should show nothing to add.
+Wait, `git status` should show nothing to add.
 `trailhead.json` is the app's data file, and the
 starter `.gitignore` excludes it on purpose: your
 pack is data, not code. So instead, add a line to
@@ -268,26 +268,26 @@ git status
 
 ## Troubleshooting
 
-- **`git: command not found`** — Git is not
+- **`git: command not found`**: Git is not
   installed, or not on your PATH. Reinstall and
   open a new terminal.
 - **`gh auth status` says you are not logged
-  in** — run `gh auth login` again and complete
+  in**, run `gh auth login` again and complete
   the browser step. The CLI cannot do anything
   with GitHub until this passes.
-- **`check-env.sh` fails on the editor check** —
+- **`check-env.sh` fails on the editor check**,
   set one: `git config --global core.editor
   "nano"`, or export `EDITOR` in your shell.
 - **`check-env.sh` fails on the default branch
-  check** — run `git config --global
+  check**, run `git config --global
   init.defaultBranch main`. Note this only affects
   repos created after you set it; repos you already
   made keep whatever branch they started with.
 - **`gh repo create` says the repo already
-  exists** — you ran it before, or the name is
+  exists**, you ran it before, or the name is
   taken on your account. Use `git remote -v` to
   see what `origin` already points at.
-- **pytest is not installed** — `pip install
+- **pytest is not installed**: `pip install
   pytest`. If `pip` complains about an externally
   managed environment (Debian/Ubuntu), use `pip
   install --user pytest` or `pipx install pytest`.
@@ -301,4 +301,4 @@ git status
 - [ ] `git push` succeeded and your `trailhead` repo is visible on GitHub.
 - [ ] `python3 -m pytest -q test_app.py` reports 4 passed.
 
-Next: [Lab 01 — Branching & Merging](../01-branching-merging/README.md)
+Next: [Lab 01: Branching & Merging](../01-branching-merging/README.md)

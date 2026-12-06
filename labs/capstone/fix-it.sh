@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
-# fix-it.sh — the answer key for the capstone.
+# fix-it.sh, the answer key for the capstone.
 #
 # Usage: bash labs/capstone/fix-it.sh [repo-dir]
 #
 # Repo dir defaults to ./tangled-repo. Run it once,
-# on a freshly generated tangled repo — it refuses to
+# on a freshly generated tangled repo, it refuses to
 # run on a repo that is already fixed. It does the
 # four fixes the capstone teaches, in order:
 #
 #   1. Revert the bad commit on main (shared history
-#      is never rewritten — it is fixed with a new
+#      is never rewritten, it is fixed with a new
 #      commit on top).
 #   2. Recover the lost --dry-run commit from the
 #      reflog with cherry-pick.
@@ -22,7 +22,7 @@
 # Then run verify.sh on the repo: it must pass.
 # If you are doing the capstone properly, do the
 # steps by hand first and use this script only to
-# check your work — or to reset after a wrong turn.
+# check your work, or to reset after a wrong turn.
 set -euo pipefail
 
 REPO="${1:-tangled-repo}"
@@ -34,8 +34,8 @@ if ! git rev-parse --git-dir >/dev/null 2>&1; then
 fi
 
 if git log main --format=%s | grep -q 'Revert "Fix list ordering"'; then
-  echo "error: this repo looks already fixed —" >&2
-  echo "run break-it.sh for a fresh tangled repo." >&2
+  echo "error: this repo looks already fixed." >&2
+  echo "Run break-it.sh for a fresh tangled repo." >&2
   exit 1
 fi
 

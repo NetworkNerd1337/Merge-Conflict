@@ -1,9 +1,9 @@
-# Lab 03 — Merge Conflicts, Deep Dive
+# Lab 03: Merge Conflicts, Deep Dive
 
 ## Goal
 
 This is the namesake lab: every kind of conflict
-Git can produce, resolved for real — content
+Git can produce, resolved for real, content
 conflicts in the same lines, delete/modify and
 rename conflicts, the same file edited on both
 sides in different ways. You will use
@@ -18,7 +18,7 @@ works. Run the tests before you make it.
 
 ## 1. A content conflict, resolved by hand
 
-Generate a fresh tangled repo — the one whose
+Generate a fresh tangled repo; the one whose
 branches genuinely diverge:
 
 ```bash
@@ -50,7 +50,7 @@ Expected output:
 2 failed, 2 passed in 0.05s
 ```
 
-Two tests fail — the bad commit ("Fix list
+Two tests fail, the bad commit ("Fix list
 ordering") is already on `main`. Remember that
 number: after your merge, the same two tests
 should still be the only ones failing. If a new
@@ -59,7 +59,7 @@ fail, the merge is clean and the failures belong
 to `main`, not to you.
 
 Next, recover the lost commit. Lab 02 taught
-you where it is — the reflog, not the log:
+you where it is; the reflog, not the log:
 
 ```bash
 git log -g --format='%H %s' | grep 'dry-run'
@@ -76,7 +76,7 @@ Would pack tent.
 (The hash is the one from your reflog, not the
 one printed here.) The flag belongs on `main`
 before the merge, because the merge is about
-`main`'s work meeting the branch's work — and
+`main`'s work meeting the branch's work, and
 the dry-run flag is part of `main`'s work.
 
 Now merge the weight branch into `main`:
@@ -104,10 +104,10 @@ git diff --check
 ```
 
 `git diff --check` lists the conflict markers
-Git sees — it is the fastest way to confirm
+Git sees, it is the fastest way to confirm
 what is still unresolved.
 
-**README.md** — one hunk. `main` says the CLI
+**README.md**: one hunk. `main` says the CLI
 has a 10-item capacity; the branch says it has
 item weights. Both are true, so the resolution
 keeps both:
@@ -116,7 +116,7 @@ keeps both:
 Trailhead is a packing-list CLI with a 10-item capacity and item weights.
 ```
 
-**app.py, first hunk** — the `add` parser.
+**app.py, first hunk**: the `add` parser.
 `main` added `--dry-run` after the `name`
 argument; the branch added `--weight` in the
 same spot. Keep both, one per line:
@@ -127,11 +127,11 @@ same spot. Keep both, one per line:
     add_p.add_argument("--weight", type=int, default=None)
 ```
 
-**app.py, second hunk** — the `add` command
+**app.py, second hunk**: the `add` command
 branch. `main` checks `args.dry_run` first and
 then calls `add_item` without a weight; the
 branch calls `add_item` with a weight and has no
-dry-run check. Keep both — the dry-run check
+dry-run check. Keep both; the dry-run check
 first, then the call with the weight:
 
 ```python
@@ -145,7 +145,7 @@ first, then the call with the weight:
 Notice what did not conflict: `add_item`
 itself. `main` added the capacity check at the
 top of the function and the branch added the
-weight parameter — different lines, so Git
+weight parameter, different lines, so Git
 merged them on its own. The merged function has
 both. Check that is true before you commit:
 
@@ -167,13 +167,13 @@ Expected output:
 2 failed, 3 passed in 0.05s
 ```
 
-Five tests now, not four — the merge brought
+Five tests now, not four; the merge brought
 in the branch's weight test, and it passes.
 The two failures are the same two from the
 baseline: the bad commit, still on `main`,
 still failing exactly the same way. The merge
-introduced no new failure. That comparison —
-baseline before, same failures after — is how
+introduced no new failure. That comparison,
+baseline before, same failures after, is how
 you prove a merge is correct when the repo you
 are merging into is already broken. The
 capstone reverts the bad commit; this lab is
@@ -218,7 +218,7 @@ repo. That is what a resolved merge is for.
 
 A content conflict is two edits. A delete/modify
 conflict is one side deleting a file the other
-side edited — Git cannot know whether the file
+side edited. Git cannot know whether the file
 should exist. Work in a scratch repo. The file
 has to exist on both sides before one side can
 delete it, so commit it first:
@@ -280,7 +280,7 @@ cat NOTES.md
 `--ours` means "the side I am on" (`main`, here)
 and `--theirs` means "the side I am merging"
 (the branch). Which one is which depends on
-which direction you merge — during a rebase
+which direction you merge, during a rebase
 they swap, which is one more reason to say the
 branch name out loud before you type either
 flag. Lab 06 comes back to this.
@@ -289,7 +289,7 @@ flag. Lab 06 comes back to this.
 
 One side renames a file, the other side renames
 it differently. Git tracks content, not names,
-so it knows both new files are the same file —
+so it knows both new files are the same file,
 and it cannot pick a name for you. Work in a
 fresh scratch repo:
 
@@ -366,7 +366,7 @@ One thing that does *not* conflict, and is
 worth knowing: one side renames a file while
 the other side only edits it. Modern Git
 follows the rename and applies the edit to the
-new name on its own — the merge just works.
+new name on its own; the merge just works.
 Rename conflicts need two renames (or a rename
 against a delete), not a rename against an
 edit.
@@ -374,7 +374,7 @@ edit.
 ## 4. git mergetool
 
 So far you edited markers by hand, which is
-the skill to learn first — it is the only
+the skill to learn first; it is the only
 method that works everywhere. For a big conflict,
 a merge tool shows both sides side by side:
 
@@ -394,7 +394,7 @@ It opens each conflicted file with four panes:
 local (your side), base (the common ancestor),
 remote (their side), and the merged result at
 the bottom. You pick changes into the result
-pane, save, and quit — Git stages the file when
+pane, save, and quit. Git stages the file when
 the tool exits cleanly.
 
 Other tools work the same way once configured:
@@ -405,7 +405,7 @@ the merge. A tool can hide a bad resolution
 behind a clean-looking pane.
 
 If you have no merge tool installed, skip this
-section — hand-editing markers is the complete
+section, hand-editing markers is the complete
 skill, and the tool is only a convenience.
 
 ## 5. --ours and --theirs, used deliberately
@@ -425,36 +425,36 @@ know what you are discarding:
   or already applied another way.
 - **Never take a side for a file you have not
   read.** The flags discard the other side's
-  work silently — there is no marker left to
+  work silently, there is no marker left to
   review, and `git diff` against the merge
   commit is the only trace.
 
 The deliberate version, used in this lab's
 delete/modify section, names the reason in the
-merge commit message: "keeping NOTES.md —
+merge commit message: "keeping NOTES.md,
 the branch deleted it by mistake" says what
 happened; "resolved conflicts" says nothing.
 
 ## Troubleshooting
 
 - **`git diff --check` still lists markers
-  after you edited the file** — you missed one.
+  after you edited the file**; you missed one.
   Search: `git grep -n '<<<<<<<'`. Every marker
   line must go, including the `=======` and
   `>>>>>>>` lines.
 - **You staged the resolution but the tests
-  fail** — do not commit the merge. Fix the
+  fail**, do not commit the merge. Fix the
   code, stage the fix, test again. The merge
   commit is not finished until the tests pass.
 - **`git mergetool` says no tool is configured**
-  — set one: `git config --global merge.tool
+  set one: `git config --global merge.tool
   vimdiff` (or `meld`, or `code --wait`).
-- **A conflict in a file you did not touch** —
+- **A conflict in a file you did not touch**,
   check `git log --oneline --graph --all`. You
   are probably merging a different branch than
   you think, or merging into the wrong branch.
 - **You resolved everything and `git commit`
-  opens an editor with a huge message** — that
+  opens an editor with a huge message**; that
   is the merge message, including the conflicted
   files list. Keep it. It is the record of what
   the merge did.
@@ -462,10 +462,10 @@ happened; "resolved conflicts" says nothing.
 ## Check your work
 
 - [ ] In `tangled-03`, `git log --oneline --graph --all` shows `feature/packing-weight` and `feature/export` both merged into `main`.
-- [ ] `python3 -m pytest -q test_app.py` reports 2 failed, 3 passed in `tangled-03` — the same 2 failures as before the merge (the bad commit, still on `main`), plus the branch's weight test passing.
+- [ ] `python3 -m pytest -q test_app.py` reports 2 failed, 3 passed in `tangled-03`; the same 2 failures as before the merge (the bad commit, still on `main`), plus the branch's weight test passing.
 - [ ] `git grep -n '<<<<<<<'` returns nothing in any repo you touched.
 - [ ] In `scratch-dm`, `NOTES.md` still exists with both lines, and the merge commit is in the log.
 - [ ] In `scratch-rn`, `TRIP-NOTES.md` exists with the notes, and both `NOTES.md` and `JOURNAL.md` are gone.
 - [ ] You can state, for each conflict you resolved, which side you kept and why.
 
-Next: [Lab 04 — Hooks & Automation](../04-hooks-automation/README.md)
+Next: [Lab 04: Hooks & Automation](../04-hooks-automation/README.md)

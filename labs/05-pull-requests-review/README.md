@@ -1,4 +1,4 @@
-# Lab 05 — Pull Requests & Review
+# Lab 05: Pull Requests & Review
 
 ## Goal
 
@@ -7,13 +7,13 @@ clone, branch, push, open a pull request, review
 someone else's PR and request changes, address
 review comments with fixup commits, and merge
 with the strategy you actually want. Then learn
-what each merge strategy does to history — by
+what each merge strategy does to history, by
 doing all three against a local remote and
 reading the graph.
 
 This lab needs a real GitHub account (Lab 00).
-The web-UI parts — opening a PR in the browser,
-reviewing in the browser — cannot be verified by
+The web-UI parts (opening a PR in the browser,
+reviewing in the browser) cannot be verified by
 an automated check, and the series does not
 pretend otherwise: CI verifies the merge
 strategies against a local remote, and this lab
@@ -48,7 +48,7 @@ upstream	https://github.com/NetworkNerd1337/Merge-Conflict.git (push)
 
 Two remotes: `origin` is your fork, `upstream`
 is the repo you forked from. That split is the
-whole fork model — you push to your fork, and
+whole fork model, you push to your fork, and
 the PR asks upstream to take your branch.
 
 Make a branch and a real change. Fix something
@@ -83,13 +83,13 @@ click the green "Compare & pull request" banner.
 Either way, read the PR page after it opens:
 the title, the description, the diff, and the
 checks. A PR is a proposal, and the description
-is the cover letter — "what changed and why" in
+is the cover letter, "what changed and why" in
 two sentences, not "fixed stuff".
 
 ## 3. Review a PR and request changes
 
 You cannot review your own PR with fresh eyes,
-so review a teammate's — or, if you are working
+so review a teammate's, or, if you are working
 alone, review your own PR as if you were the
 maintainer, in a second clone, the next day.
 The mechanics are the same either way:
@@ -121,7 +121,7 @@ would fix it. "This is wrong" is not a review.
 ## 4. Address review comments with fixup commits
 
 The author answers review comments by adding
-commits to the same branch — the PR updates
+commits to the same branch; the PR updates
 automatically. The clean way to answer a
 comment on a specific commit is a fixup commit:
 
@@ -142,14 +142,14 @@ git rebase -i --autosquash main
 
 `--autosquash` moves each fixup commit directly
 under its target and marks it `fixup`, so the
-interactive todo list is already correct — you
+interactive todo list is already correct; you
 just save and close. The result is a branch
 whose commits read as if the review never
 happened, with no "address review comments"
 commit in the history.
 
 Then push the rewritten branch. It has new
-hashes, so the push must force — with a lease,
+hashes, so the push must force, with a lease,
 never bare:
 
 ```bash
@@ -187,7 +187,7 @@ git commit -qm "Add third line"
 git push -q -u origin feature/three
 ```
 
-**Merge commit** — the default. The branch's
+**Merge commit**: the default. The branch's
 commits land as they are, plus a merge commit:
 
 ```bash
@@ -209,7 +209,7 @@ History keeps the branch's shape. The merge
 commit is the record that these commits arrived
 together as one PR.
 
-**Squash** — one commit for the whole PR:
+**Squash**: one commit for the whole PR:
 
 ```bash
 git reset -q --hard origin/main
@@ -224,12 +224,12 @@ git log --oneline --graph
 ```
 
 The branch's three commits are gone from
-`main`'s history — replaced by one commit with
+`main`'s history, replaced by one commit with
 all three changes. Clean history, and the PR's
 individual commits are lost. (They still exist
 on the branch, until the branch is deleted.)
 
-**Rebase** — the branch's commits replayed onto
+**Rebase**: the branch's commits replayed onto
 `main`, no merge commit:
 
 ```bash
@@ -248,7 +248,7 @@ git log --oneline --graph
 
 A straight line, with every commit preserved.
 The cost: the commits have new hashes, and the
-branch is rewritten — which is why rebase
+branch is rewritten, which is why rebase
 merging is only safe for branches nobody else
 has pulled.
 
@@ -266,7 +266,7 @@ reviewed together.
 ## 6. Protect main
 
 A PR workflow without a protected `main` is a
-suggestion. Protect it — in the web UI under
+suggestion. Protect it, in the web UI under
 Settings → Branches → Add branch protection
 rule, or with the API:
 
@@ -280,9 +280,9 @@ gh api repos/<your-username>/trailhead/branches/main/protection \
 
 That says: nothing lands on `main` except
 through a PR, with at least one approving
-review. The bad commit from the capstone — a
+review. The bad commit from the capstone (a
 direct push to `main` with no review and no
-tests — becomes impossible, not just
+tests) becomes impossible, not just
 discouraged. Add CI as a required check once
 you have it, and the protection covers tests
 too.
@@ -295,26 +295,26 @@ branch costs one person an afternoon; a broken
 ## Troubleshooting
 
 - **`gh pr create` says no commits between
-  branches** — you are pushing the same branch
+  branches**, you are pushing the same branch
   you branched from, or you pushed nothing.
   Check `git status` and `git log --oneline
   main..HEAD`.
-- **The PR shows the wrong base** — `gh pr
+- **The PR shows the wrong base**: `gh pr
   create` defaults to the default branch of the
   upstream repo. Use `--base <branch>` if you
   meant another one.
-- **`--autosquash` did nothing** — the fixup
+- **`--autosquash` did nothing**: the fixup
   commit's message must start with exactly
   `fixup! <subject of the target commit>`. If
   you typed the message by hand and it does not
   match, autosquash cannot find the target.
   Use `git commit --fixup <hash>` and let Git
   write the message.
-- **Push after rebase rejected** — the branch
+- **Push after rebase rejected**: the branch
   has new hashes. Use `--force-with-lease`, not
   `--force` (Lab 06 explains why).
 - **The merge strategy section's `git reset
-  --hard` scares you** — good instinct, and
+  --hard` scares you**, good instinct, and
   Lab 06 covers it properly. Here the repo is
   a scratch repo in /tmp with nothing in it you
   need, and the reset is what lets you try all
@@ -329,4 +329,4 @@ branch costs one person an afternoon; a broken
 - [ ] You can draw, from memory, what merge, squash, and rebase each do to a three-commit branch.
 - [ ] `main` on your `trailhead` repo requires a PR with an approving review.
 
-Next: [Lab 06 — Undoing & Disaster Recovery](../06-undoing-recovery/README.md)
+Next: [Lab 06: Undoing & Disaster Recovery](../06-undoing-recovery/README.md)

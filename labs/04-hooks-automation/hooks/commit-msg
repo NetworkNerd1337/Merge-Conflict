@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# commit-msg — check the commit message before the
+# commit-msg, check the commit message before the
 # commit is created. $1 is the file holding the
 # message.
 #
@@ -11,7 +11,7 @@
 # Merge commits ("Merge branch ...") and revert
 # commits ("Revert ...") already follow the rule,
 # so they pass unchanged. fixup! and squash!
-# commits are git's own conventions for Lab 05 —
+# commits are git's own conventions for Lab 05,
 # they pass too, because blocking them would break
 # the rebase workflow that consumes them.
 set -uo pipefail

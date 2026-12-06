@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# pre-commit — run before every commit is created.
+# pre-commit, run before every commit is created.
 #
 # Two checks, both cheap enough to run on every
 # commit:
@@ -9,7 +9,7 @@
 #   2. Every staged Python file compiles.
 #
 # Either failure blocks the commit. The point is
-# not to be clever — it is to catch the mistake
+# not to be clever, it is to catch the mistake
 # while the fix is still one command away, instead
 # of after the push, when it is a revert.
 #

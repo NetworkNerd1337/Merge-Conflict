@@ -1,7 +1,7 @@
 """Prove the tangle generator builds the repo the labs
 claim: divergent branches, a bad commit on main, a lost
 commit recoverable only from the reflog, genuine conflicts
-on merge — and that the capstone verifier fails on the
+on merge, and that the capstone verifier fails on the
 tangled repo and passes on the fixed one."""
 import os
 import subprocess
@@ -16,7 +16,7 @@ FIXIT = ROOT / "labs" / "capstone" / "fix-it.sh"
 
 def _git_env(tmp_path):
     # A git identity for the commits fix-it.sh makes,
-    # via a throwaway global config — the test must not
+    # via a throwaway global config, the test must not
     # depend on (or touch) the developer's real config.
     config = tmp_path / "gitconfig"
     config.write_text(
@@ -94,7 +94,7 @@ def test_bad_commit_breaks_tests_on_main(tmp_path):
     )
     assert result.returncode != 0
     assert "2 failed, 2 passed" in result.stdout
-    # The weight branch is green — the bug lives on main only.
+    # The weight branch is green, the bug lives on main only.
     _run("git", "checkout", "-q", "feature/packing-weight", cwd=repo, env=env)
     _run(
         sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider",
@@ -138,7 +138,7 @@ def test_weight_merge_conflicts_for_real(tmp_path):
     for path in ("app.py", "README.md"):
         assert "<<<<<<<" in (repo / path).read_text(), f"{path} has no markers"
     _run("git", "merge", "--abort", cwd=repo, env=env)
-    # The export branch merges cleanly — the contrast
+    # The export branch merges cleanly, the contrast
     # is part of the lesson.
     _run("git", "merge", "feature/export", cwd=repo, env=env)
 

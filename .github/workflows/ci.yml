@@ -33,7 +33,7 @@ jobs:
           import glob, sys, yaml
           bad = []
           # The ** glob skips hidden directories, so .github needs its
-          # own pattern — otherwise the workflow files themselves are
+          # own pattern, otherwise the workflow files themselves are
           # never validated.
           patterns = ['**/*.yml', '**/*.yaml',
                       '.github/**/*.yml', '.github/**/*.yaml']
@@ -59,7 +59,7 @@ jobs:
           find . -name '*.sh' -not -path './.git/*' -print0 \
             | xargs -0 -n1 bash -n
           # The hooks have no .sh extension, so the find
-          # above misses them — check them explicitly.
+          # above misses them, check them explicitly.
           bash -n labs/04-hooks-automation/hooks/pre-commit \
             labs/04-hooks-automation/hooks/commit-msg \
             labs/04-hooks-automation/hooks/pre-push
@@ -83,7 +83,7 @@ jobs:
           git config --global user.email "ci@example.com"
           git config --global init.defaultBranch main
 
-      - name: Lab 01 drill — a commit lands with the right message
+      - name: Lab 01 drill, a commit lands with the right message
         run: |
           bash tools/tangle-generator.sh --clean lab01-drill
           cd lab01-drill
@@ -98,7 +98,7 @@ jobs:
           git branch -d feature/checklist
           echo "Lab 01 drill passed."
 
-      - name: Lab 02 drill — a rebase produces linear history
+      - name: Lab 02 drill, a rebase produces linear history
         run: |
           bash tools/tangle-generator.sh --clean lab02-drill
           cd lab02-drill
@@ -121,7 +121,7 @@ jobs:
           test "$(git log --merges --format=%H | wc -l)" = "0"
           echo "Lab 02 drill passed."
 
-      - name: Lab 03 drill — a scripted two-clone collision
+      - name: Lab 03 drill, a scripted two-clone collision
         run: |
           mkdir lab03-drill && cd lab03-drill
           git init -q --bare remote.git
@@ -165,7 +165,7 @@ jobs:
           grep -q "two from B" file.txt
           echo "Lab 03 drill passed."
 
-      - name: Lab 04 drill — hooks block the bad commit, pass the good one
+      - name: Lab 04 drill, hooks block the bad commit, pass the good one
         run: |
           bash tools/tangle-generator.sh --clean lab04-drill
           cd lab04-drill
@@ -210,12 +210,12 @@ jobs:
           git push -q origin main
           echo "Lab 04 drill passed."
 
-      - name: Lab 05 drill — merge strategies against a local bare remote
+      - name: Lab 05 drill, merge strategies against a local bare remote
         # The GitHub PR web-UI flow (opening a PR in the
         # browser, reviewing in the browser) cannot be
         # verified in CI without a learner account. What
         # CI can verify is what each merge strategy does
-        # to history — the part of Lab 05 that is pure
+        # to history, the part of Lab 05 that is pure
         # git. The PR flow itself is verified by the
         # learner doing it in the lab.
         run: |
@@ -260,11 +260,11 @@ jobs:
           git log --format=%s | grep -q "Add third line"
           echo "Lab 05 drill passed."
 
-      - name: Lab 06 drill — a lost commit comes back from the reflog
+      - name: Lab 06 drill, a lost commit comes back from the reflog
         run: |
           bash tools/tangle-generator.sh lab06-drill
           cd lab06-drill
-          # The lost commit is in no branch — but it is in the reflog.
+          # The lost commit is in no branch, but it is in the reflog.
           test -z "$(git log --all --format=%s | grep 'dry-run' || true)"
           LOST="$(git log -g --format='%H %s' | grep 'dry-run' | tail -1 | cut -d' ' -f1)"
           test -n "$LOST"
@@ -278,7 +278,7 @@ jobs:
           python3 -m pytest -q -p no:cacheprovider test_app.py
           # Reset, stash, and cherry-pick on a scratch branch.
           # README.md is tracked here, so the stash has
-          # something to park — an untracked file would
+          # something to park, an untracked file would
           # not be stashed without --include-untracked.
           git switch -qc scratch/undo
           echo "scratch" >> README.md
@@ -291,12 +291,12 @@ jobs:
           git branch -D scratch/undo
           echo "Lab 06 drill passed."
 
-      - name: Capstone drill — verify fails on tangled, passes on fixed
+      - name: Capstone drill, verify fails on tangled, passes on fixed
         run: |
           bash labs/capstone/break-it.sh capstone-tangled
           # verify.sh must FAIL on the fresh tangled repo.
           if bash labs/capstone/verify.sh capstone-tangled; then
-            echo "verify.sh passed on the tangled repo — it should fail."
+            echo "verify.sh passed on the tangled repo, it should fail."
             exit 1
           fi
           echo "verify.sh correctly failed on the tangled repo."

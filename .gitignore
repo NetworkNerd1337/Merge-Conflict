@@ -30,5 +30,5 @@ trailhead/
 trailhead-*/
 scratch-*/
 
-# Trailhead's own data file — your pack, not the code
+# Trailhead's own data file, your pack, not the code
 trailhead.json

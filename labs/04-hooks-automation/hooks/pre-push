@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# pre-push — run the tests before anything leaves
+# pre-push, run the tests before anything leaves
 # this machine. A commit that breaks the tests can
 # be fixed locally in a minute; a push that breaks
 # the tests is a revert, an apology, and a story
@@ -10,11 +10,11 @@
 set -uo pipefail
 
 if ! python3 -m pytest --version >/dev/null 2>&1; then
-  echo "pre-push: pytest is not installed — see Lab 00, check 10." >&2
+  echo "pre-push: pytest is not installed, see Lab 00, check 10." >&2
   exit 1
 fi
 
 if ! PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider; then
-  echo "pre-push: tests failed — fix them before pushing." >&2
+  echo "pre-push: tests failed, fix them before pushing." >&2
   exit 1
 fi

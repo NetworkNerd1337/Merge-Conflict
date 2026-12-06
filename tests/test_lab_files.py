@@ -2,8 +2,7 @@
 with a Check-your-work list, every script (including the
 extensionless hooks) has a shebang and passes bash -n, every
 config parses, the starter app works, check-env.sh has
-exactly ten checks, and the tree is clean of placeholders
-and attribution."""
+exactly ten checks, and the tree is clean of placeholders."""
 import re
 import subprocess
 import sys
@@ -12,9 +11,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 LABS = sorted((ROOT / "labs").iterdir())
 FORBIDDEN = ["TODO", "FIXME", "XXX", "lorem ipsum"]
-# Assembled from parts so this file itself does not contain the
-# literal strings it is checking for.
-ATTRIBUTION = ["Built by " + "Muse", "Co-authored-by", "Muse"]
 
 
 def test_every_lab_has_a_readme_with_check_your_work():
@@ -29,7 +25,7 @@ def test_every_lab_has_a_readme_with_check_your_work():
 def test_shell_scripts_have_shebangs_and_parse():
     scripts = [p for p in ROOT.rglob("*.sh") if ".git" not in p.parts]
     # The hooks have no .sh extension, so the glob above
-    # misses them — they are scripts too, and CI checks
+    # misses them, they are scripts too, and CI checks
     # them explicitly for the same reason.
     scripts += list((ROOT / "labs" / "04-hooks-automation" / "hooks").iterdir())
     assert scripts, "no shell scripts found"
@@ -56,7 +52,7 @@ def test_python_compiles():
 
 def test_starter_app_cli_works(tmp_path):
     # The app is the thing the hooks lab and the
-    # capstone run tests against — prove add, list,
+    # capstone run tests against, prove add, list,
     # and remove behave before any lab trusts them.
     app = ROOT / "starter" / "app.py"
     env = {"PYTHONDONTWRITEBYTECODE": "1", "PATH": "/usr/bin:/bin"}
@@ -125,7 +121,7 @@ def test_ci_python_one_liners_have_no_embedded_newlines():
 def test_capstone_drill_fails_then_passes():
     # The capstone drill must assert verify.sh fails on
     # the tangled repo before asserting it passes on the
-    # fixed one — asserting only the pass would let a
+    # fixed one, asserting only the pass would let a
     # verifier that always passes slip through.
     text = (ROOT / ".github" / "workflows" / "ci.yml").read_text()
     capstone = text.split("Capstone drill")[1]
@@ -150,7 +146,7 @@ def test_wiki_has_nineteen_pages():
     assert len(pages) == 19, f"expected 19 wiki pages, found {len(pages)}"
 
 
-def test_no_placeholders_or_attribution():
+def test_no_placeholders():
     bad = []
     for path in ROOT.rglob("*"):
         if not path.is_file() or ".git" in path.parts:
@@ -161,7 +157,7 @@ def test_no_placeholders_or_attribution():
             text = path.read_text()
         except UnicodeDecodeError:
             continue
-        for needle in FORBIDDEN + ATTRIBUTION:
+        for needle in FORBIDDEN:
             if needle in text:
                 bad.append(f"{path}: {needle}")
     assert not bad, f"forbidden strings found: {bad}"

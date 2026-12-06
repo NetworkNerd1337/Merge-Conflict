@@ -1,4 +1,4 @@
-# Capstone — The Repo Is a Mess
+# Capstone: The Repo Is a Mess
 
 It is a Monday morning. The tests fail on
 `main`. A feature branch cannot merge. A commit
@@ -8,23 +8,23 @@ merge cleanly.
 
 ## The four breaks
 
-1. **A bad commit already on main** — "Fix list
+1. **A bad commit already on main**: "Fix list
    ordering" replaced the name-matching removal
    with `items.pop()`. Two tests fail.
 2. **Divergent branches with conflicting
-   merges** — `feature/packing-weight` conflicts
+   merges**, `feature/packing-weight` conflicts
    in `app.py` and `README.md`;
    `feature/export` merges cleanly.
-3. **A commit that vanished from the log** —
+3. **A commit that vanished from the log**,
    the `--dry-run` flag, on a deleted branch.
    Only the reflog knows it.
-4. **A branch that cannot merge cleanly** — the
+4. **A branch that cannot merge cleanly**: the
    weight branch is the PR that cannot land
    until its conflicts are resolved.
 
 ## The fix, in order
 
-1. Revert the bad commit — shared history is
+1. Revert the bad commit: shared history is
    never rewritten.
 2. Recover the lost commit from the reflog with
    cherry-pick.

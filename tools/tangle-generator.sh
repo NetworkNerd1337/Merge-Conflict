@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# tangle-generator.sh — build the trailhead repo the labs
+# tangle-generator.sh, build the trailhead repo the labs
 # work against: a small, real Python CLI with a
 # deliberately tangled history.
 #
@@ -8,7 +8,7 @@
 #
 # Default target is ./trailhead-tangled. With --clean
 # the target is ./trailhead and the repo has just the
-# one starter commit — the clean starting point Lab 00
+# one starter commit, the clean starting point Lab 00
 # and Lab 01 use. Without --clean the repo has:
 #
 #   - main: starter -> capacity commit -> bad commit
@@ -27,7 +27,7 @@
 # committer, and timestamp, so running the generator
 # twice produces the same history (same hashes).
 # The fixed identity is only used for the
-# generator's own commits — it is removed from the
+# generator's own commits, it is removed from the
 # repo config at the end, so the learner's own git
 # identity applies to their commits.
 set -euo pipefail
@@ -47,7 +47,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 STARTER="$ROOT/starter"
 
 if [[ -e "$TARGET" ]]; then
-  echo "error: $TARGET already exists — remove it first." >&2
+  echo "error: $TARGET already exists, remove it first." >&2
   exit 1
 fi
 
@@ -279,5 +279,5 @@ echo
 git log --oneline --graph --all
 echo
 echo "Branches: $(git branch --format='%(refname:short)' | tr '\n' ' ')"
-echo "The --dry-run commit is gone from every branch —"
-echo "find it in the reflog: git log -g --oneline --grep=dry-run"
+echo "The --dry-run commit is gone from every branch."
+echo "Find it in the reflog: git log -g --oneline --grep=dry-run"

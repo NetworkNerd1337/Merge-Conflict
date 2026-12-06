@@ -1,4 +1,4 @@
-# Lab 05 — Pull Requests & Review
+# Lab 05: Pull Requests & Review
 
 The whole GitHub workflow for real: fork, clone,
 branch, push, open a pull request, review
@@ -26,8 +26,8 @@ with the strategy you actually want.
   line, with new hashes.
 - **Protect main:** nothing lands except through
   a PR with an approving review. The capstone's
-  bad commit — a direct push with no review and
-  no tests — becomes impossible, not just
+  bad commit (a direct push with no review and
+  no tests) becomes impossible, not just
   discouraged.
 
 ## What you will run
@@ -43,4 +43,4 @@ git push --force-with-lease origin docs/store-flag
 Full steps and the checklist are in
 [labs/05-pull-requests-review/README.md](https://github.com/NetworkNerd1337/Merge-Conflict/blob/main/labs/05-pull-requests-review/README.md).
 
-Next: [Lab 06 — Undoing & Recovery](Lab-06-Undoing-and-Recovery)
+Next: [Lab 06: Undoing & Recovery](Lab-06-Undoing-and-Recovery)

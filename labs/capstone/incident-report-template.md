@@ -1,7 +1,7 @@
-# Incident report — "The repo is a mess"
+# Incident report: "The repo is a mess"
 
 Copy this file to `incident-report.md` in your
-capstone repo (or in this directory — it is
+capstone repo (or in this directory; it is
 git-ignored here) and fill it in after the repo is
 fixed and `verify.sh` passes.
 
@@ -21,7 +21,7 @@ understand what happened from this paragraph alone.
 | | You started the cleanup |
 | | verify.sh passed |
 
-Times can be approximate — the order is what
+Times can be approximate; the order is what
 matters, not the clock.
 
 ## What was wrong (four things)

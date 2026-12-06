@@ -1,11 +1,11 @@
-# Lab 04 — Hooks & Automation
+# Lab 04: Hooks & Automation
 
 ## Goal
 
 Put automation in the repo so the bad commit
 from the capstone could never have landed. You
-will install three hooks — pre-commit, commit-msg,
-pre-push — watch each one block a real mistake,
+will install three hooks, pre-commit, commit-msg,
+pre-push, watch each one block a real mistake,
 and learn what hooks cannot do.
 
 Work in a fresh clean `trailhead` repo:
@@ -17,7 +17,7 @@ cd trailhead-04
 
 ## 1. Hooks live in the repo, not on one machine
 
-Git runs hooks from `.git/hooks` by default —
+Git runs hooks from `.git/hooks` by default,
 a directory that is never shared, never cloned,
 and never backed up. A hook that lives only
 there works on your machine and nowhere else.
@@ -47,19 +47,19 @@ pre-commit
 pre-push
 ```
 
-The hooks are plain shell scripts. Read them —
+The hooks are plain shell scripts. Read them,
 they are short, and knowing what they check is
 the difference between "the hook blocked me"
 and "the hook is broken":
 
-- **pre-commit** — no trailing whitespace in
+- **pre-commit**: no trailing whitespace in
   staged changes, and every staged Python file
   compiles.
-- **commit-msg** — the subject starts with a
+- **commit-msg**: the subject starts with a
   capital letter, is 10 to 72 characters, and
   does not end with a period. Merge, revert,
   fixup!, and squash! messages pass unchanged.
-- **pre-push** — the tests pass before anything
+- **pre-push**: the tests pass before anything
   leaves the machine.
 
 ## 2. pre-commit blocks a bad commit
@@ -81,7 +81,7 @@ pre-commit: trailing whitespace in staged changes (see above).
 Fix it, stage the fix, and commit again.
 ```
 
-The commit did not happen — `git log` shows
+The commit did not happen, `git log` shows
 nothing new, and the file is still staged. Fix
 the whitespace and try again:
 
@@ -120,7 +120,7 @@ git status
 
 (`git reset` unstages the file; the bad commit
 never existed, so there is nothing else to
-undo. `trail.txt` from the previous step stays —
+undo. `trail.txt` from the previous step stays,
 it committed cleanly.)
 
 ## 3. commit-msg blocks a lazy message
@@ -153,7 +153,7 @@ git commit -m "Add packing notes file"
 
 This is the hook that would have caught the
 capstone's bad commit. Break `remove_item` the
-way the bad commit did — make it remove the
+way the bad commit did, make it remove the
 last item no matter which name you asked for:
 
 ```bash
@@ -187,7 +187,7 @@ git add app.py
 git commit -m "Break remove item on purpose"
 ```
 
-The commit succeeds — the hooks check messages
+The commit succeeds, the hooks check messages
 and whitespace and compilation, not behaviour.
 That is what the tests are for, and the tests
 run at push time:
@@ -202,13 +202,13 @@ Expected output:
 FAILED test_app.py::test_remove_item - ...
 FAILED test_app.py::test_remove_missing_item - ...
 2 failed, 2 passed in 0.05s
-pre-push: tests failed — fix them before pushing.
+pre-push: tests failed, fix them before pushing.
 error: failed to push some refs to '...'
 ```
 
 Nothing left the machine. Fix it by reverting
-the breaking commit — the shared-history-safe
-fix Lab 06 teaches properly — and push again:
+the breaking commit (the shared-history-safe
+fix Lab 06 teaches properly) and push again:
 
 ```bash
 git revert --no-edit HEAD
@@ -216,7 +216,7 @@ git push origin main
 ```
 
 The push goes through. If you do not have a
-remote yet (Lab 00 set one up — if you skipped
+remote yet (Lab 00 set one up; if you skipped
 that step, do it now), use a local bare repo
 instead, so the push still runs the hook:
 
@@ -237,7 +237,7 @@ git push origin main
   that runs the same checks on every push.
 - **They cannot run on a machine that has not
   installed them.** Cloning the repo does not
-  install the hooks — that is by design, since a
+  install the hooks, that is by design, since a
   clone that ran arbitrary code on checkout
   would be a security hole. Every new clone
   runs `install-hooks.sh` once.
@@ -245,7 +245,7 @@ git push origin main
   pre-commit only sees staged files; pre-push
   only runs the tests in this repo. A hook that
   takes minutes to run will be bypassed, so keep
-  them fast — lint and unit tests, not the full
+  them fast, lint and unit tests, not the full
   suite.
 
 The point stands anyway: the cheapest place to
@@ -256,27 +256,27 @@ One of the three would have been enough.
 
 ## Troubleshooting
 
-- **The hooks do not run at all** — check
+- **The hooks do not run at all**: check
   `git config --get core.hooksPath`. It must
   print `.githooks`. If it prints nothing, run
   `install-hooks.sh` again. If it prints
   `.githooks` and nothing still runs, check the
   files are executable: `ls -l .githooks`.
 - **A hook blocks a commit you need to make
-  right now** — fix the problem the hook found.
+  right now**, fix the problem the hook found.
   If you are certain the hook is wrong, bypass
-  it once with `--no-verify` — and then fix the
+  it once with `--no-verify`, and then fix the
   hook, because the next person will hit the
   same wall.
 - **pre-push fails but the tests pass when you
-  run them by hand** — the hook runs pytest
+  run them by hand**; the hook runs pytest
   from the repo root with no arguments, which
   collects every `test_*.py` in the tree. A
   stray test file outside `trailhead` is the
   usual cause. Run `python3 -m pytest -q` and
   look at what it collects.
 - **You want the hooks in a repo that is not
-  trailhead** — copy `.githooks/` into that
+  trailhead**, copy `.githooks/` into that
   repo and run `git config core.hooksPath
   .githooks` there. The hooks are not specific
   to this app.
@@ -290,4 +290,4 @@ One of the three would have been enough.
 - [ ] A push with failing tests was blocked, and the push went through after the fix.
 - [ ] You can say, for each of the three hooks, what it checks and what it cannot check.
 
-Next: [Lab 05 — Pull Requests & Review](../05-pull-requests-review/README.md)
+Next: [Lab 05: Pull Requests & Review](../05-pull-requests-review/README.md)

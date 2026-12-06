@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# check-env.sh — prove your machine is ready for the
+# check-env.sh, prove your machine is ready for the
 # Merge Conflict labs before you start.
 #
 # Usage: bash tools/check-env.sh
@@ -12,7 +12,7 @@
 # Git version: 2.40 is the minimum (the labs use
 # `git switch`, `git restore`, and `git log -g`,
 # which need a modern Git). 2.56.1 is the version
-# the series was written against — older than that
+# the series was written against, older than that
 # still passes, with a warning, because distro
 # packages lag: Ubuntu 24.04 ships 2.43.0, and
 # failing learners for their distro's Git would be
@@ -30,7 +30,7 @@ check() {
   local out
   if out=$("$@" 2>&1); then
     echo "PASS: $name"
-    # A passing check can still have something to say —
+    # A passing check can still have something to say,
     # the git version check warns here when the version
     # is old but acceptable.
     if [[ -n "$out" ]]; then
@@ -64,7 +64,7 @@ git_version_check() {
   version_ge 2 40 0 || return 1
   if ! version_ge 2 56 1; then
     echo "  (warning: git $(git --version | awk '{print $3}') is older" \
-      "than the recommended 2.56.1 — the labs still work, but" \
+      "than the recommended 2.56.1, the labs still work, but" \
       "consider upgrading.)"
   fi
   return 0

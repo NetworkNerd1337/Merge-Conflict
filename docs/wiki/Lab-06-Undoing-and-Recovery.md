@@ -1,4 +1,4 @@
-# Lab 06 — Undoing & Recovery
+# Lab 06: Undoing & Recovery
 
 Undo things safely. `revert` vs `reset` and
 which one is safe on shared history, `stash`,
@@ -11,7 +11,7 @@ drill.
 - **Revert is the safe undo for shared history:**
   a new commit that applies the opposite change.
   The bad commit stays in history, underneath
-  the fix — and that is the point.
+  the fix, and that is the point.
 - **Reset moves the branch pointer.** `--soft`
   keeps changes staged, `--mixed` unstages them,
   `--hard` discards them. Only for branches
@@ -19,7 +19,7 @@ drill.
 - **Stash parks uncommitted work.** `pop`
   applies and drops; `apply` applies and keeps.
 - **Cherry-pick moves one commit** between
-  branches — same change, same message, new
+  branches: same change, same message, new
   hash.
 - **Force-push with `--force-with-lease`, never
   bare `--force`.** The lease fails instead of

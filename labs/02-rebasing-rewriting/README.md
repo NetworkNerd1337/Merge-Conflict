@@ -1,4 +1,4 @@
-# Lab 02 — Rebasing & Rewriting History
+# Lab 02: Rebasing & Rewriting History
 
 ## Goal
 
@@ -82,13 +82,13 @@ Expected output:
 ```
 
 One straight line. The three branch commits
-were replayed on top of `main` — same changes,
+were replayed on top of `main`, same changes,
 same messages, new hashes (the parent changed,
 so the hash changed). That is the whole of
 rebasing: it does not move commits, it makes new
 ones that look like the old ones.
 
-Merge it — this is now a fast-forward, because
+Merge it, this is now a fast-forward, because
 the branch is directly ahead of `main`:
 
 ```bash
@@ -152,7 +152,7 @@ fixup <hash> oops typo fix
 
 Save and close. Git replays the commits: the
 second is squashed into the first (and Git asks
-you to combine the messages — keep "Add stove
+you to combine the messages, keep "Add stove
 and sleeping bag to checklist"), and the third
 is folded in silently (`fixup` keeps the first
 message and drops the second). The result:
@@ -177,7 +177,7 @@ The commands you will actually use:
 | `fixup` | Fold into the previous commit, discard its message |
 | `drop` | Remove the commit entirely |
 
-`drop` deletes the commit's changes too — it is
+`drop` deletes the commit's changes too; it is
 gone from the branch, not stashed somewhere.
 Only drop a commit you can afford to lose.
 
@@ -191,7 +191,7 @@ git branch -d feature/checklist-v2
 
 ## 3. Amend a commit
 
-You committed, then noticed the typo — in the
+You committed, then noticed the typo, in the
 commit you just made, not three commits back.
 Do not make a "fix typo" commit on top. Fix the
 commit itself:
@@ -233,7 +233,7 @@ git branch -d feature/typo-demo
 
 ## 4. When never to rebase
 
-Everything in this lab rewrites history — new
+Everything in this lab rewrites history, new
 hashes for old commits. That is safe only while
 the history is yours alone. The rule:
 
@@ -252,12 +252,12 @@ commits on top.
 The test is simple: if the branch has been
 pushed and anyone else may have pulled it, do
 not rewrite it. If it lives only on your machine,
-rewrite freely — that is what branches are for.
+rewrite freely, that is what branches are for.
 
 ## 5. Recover a lost commit with the reflog
 
 Delete a branch and its commits vanish from
-`git log`. They are not gone — Git keeps a log
+`git log`. They are not gone. Git keeps a log
 of where HEAD has been, called the reflog, and
 unreachable commits stay recoverable until Git's
 garbage collection removes them (by default,
@@ -275,7 +275,7 @@ git branch -D wip/scratch
 git log --oneline --all --grep="hidden note"
 ```
 
-Nothing — the commit is in no branch. Now the
+Nothing, the commit is in no branch. Now the
 reflog:
 
 ```bash
@@ -301,11 +301,11 @@ git log --oneline -1
 
 (The hash is the one from your reflog, not the
 one printed here.) `cherry-pick` replays a
-commit onto your current branch — the same tool
+commit onto your current branch; the same tool
 Lab 06 uses to move one commit between branches.
 
 Now the real one. The tangled repo has a commit
-that vanished the same way — the `--dry-run`
+that vanished the same way; the `--dry-run`
 flag, made on a branch that was deleted:
 
 ```bash
@@ -315,7 +315,7 @@ cd tangled-02
 git log --all --oneline --grep="dry-run"
 ```
 
-Empty — no branch contains it. But:
+Empty, no branch contains it. But:
 
 ```bash
 git log -g --oneline --grep="dry-run"
@@ -343,39 +343,39 @@ Would pack tent.
 
 The flag works, and the commit is on `main`
 now. (The capstone makes you do the whole
-rescue as part of a bigger mess — this was the
+rescue as part of a bigger mess; this was the
 rehearsal.)
 
 ## Troubleshooting
 
-- **Rebase stops with a conflict** — resolve it
+- **Rebase stops with a conflict**: resolve it
   exactly like a merge conflict (Lab 01): edit
   the file, remove the markers, `git add` it,
   then `git rebase --continue`. Or bail out with
-  `git rebase --abort` — the branch returns to
+  `git rebase --abort`, the branch returns to
   before the rebase.
 - **Interactive rebase opened an editor you do
-  not know** — check `git config --get
+  not know**, check `git config --get
   core.editor`. Set it to an editor you know
   (Lab 00). If you are already stuck in vim,
   `:q!` quits without saving, and the rebase
   never starts.
-- **You squashed the wrong commits** — if the
+- **You squashed the wrong commits**: if the
   rebase just finished, the old branch tip is in
   the reflog: `git reflog` shows it, and `git
   reset --hard HEAD@{n}` puts it back. That is
   safe here because the branch is yours alone.
 - **`git log --all --grep` finds nothing but the
-  commit exists** — `--all` only covers branches
+  commit exists**, `--all` only covers branches
   and tags. The reflog is not a branch. Use
   `git log -g`.
 
 ## Check your work
 
-- [ ] `git log --oneline --graph` in `trailhead-02` is a single straight line after the rebase and merge — no merge commits.
+- [ ] `git log --oneline --graph` in `trailhead-02` is a single straight line after the rebase and merge; no merge commits.
 - [ ] `git log --oneline` shows one commit "Add stove and sleeping bag to checklist", not three.
 - [ ] `git log --oneline -1` after the amend shows the typo commit with the fix already in it.
 - [ ] In `tangled-02`, `git log --oneline --grep="dry-run"` finds the commit on `main`, and `python3 app.py add tent --dry-run` prints "Would pack tent."
-- [ ] `python3 -m pytest -q test_app.py` passes in both repos (4 passed in `trailhead-02`; the tangled repo still has the bad commit, so 2 fail there — that is expected until the capstone).
+- [ ] `python3 -m pytest -q test_app.py` passes in both repos (4 passed in `trailhead-02`; the tangled repo still has the bad commit, so 2 fail there; that is expected until the capstone).
 
-Next: [Lab 03 — Merge Conflicts, Deep Dive](../03-merge-conflicts/README.md)
+Next: [Lab 03: Merge Conflicts, Deep Dive](../03-merge-conflicts/README.md)

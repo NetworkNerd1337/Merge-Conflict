@@ -1,9 +1,9 @@
-# Lab 01 — Branching & Merging
+# Lab 01: Branching & Merging
 
 A branch is a cheap pointer to a commit, not a
 copy of the code. This lab merges one three ways
-— fast-forward, merge commit, and a real conflict
-you resolve by hand — and teaches you to read
+fast-forward, merge commit, and a real conflict
+you resolve by hand, and teaches you to read
 `git log --graph`.
 
 ## The ideas
@@ -48,4 +48,4 @@ git merge feature/tagline
 Full steps and the checklist are in
 [labs/01-branching-merging/README.md](https://github.com/NetworkNerd1337/Merge-Conflict/blob/main/labs/01-branching-merging/README.md).
 
-Next: [Lab 02 — Rebasing & Rewriting](Lab-02-Rebasing-and-Rewriting)
+Next: [Lab 02: Rebasing & Rewriting](Lab-02-Rebasing-and-Rewriting)

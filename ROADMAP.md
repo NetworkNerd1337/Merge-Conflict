@@ -14,15 +14,15 @@ ideas do not get lost.
   submodule is, why teams regret them, and how to
   get out of one.
 - **Bisect.** `git bisect` as the fastest way to
-  find which commit introduced a bug — a natural
+  find which commit introduced a bug; a natural
   companion to Lab 06's revert.
 
 ## Longer term
 
 - **A two-person lab.** The PR lab is written for
   a solo learner reviewing their own work. A
-  paired version — two learners, one repo, real
-  review comments — would teach the social part
+  paired version (two learners, one repo, real
+  review comments) would teach the social part
   of the workflow that a solo lab cannot.
 - **Monorepo-scale history.** A lab on partial
   clone, sparse checkout, and shallow clones for
