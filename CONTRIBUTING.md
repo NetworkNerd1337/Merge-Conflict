@@ -39,7 +39,7 @@ not.
 ## Style
 
 - Short sentences. One idea per paragraph.
-- Commands first, explanation after; the learner
+- Commands first, explanation after. The learner
   should be able to run the lab by reading the
   commands alone.
 - Expected output shown for every command whose

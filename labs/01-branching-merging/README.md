@@ -35,7 +35,7 @@ Expected output:
 b778995 Add trailhead packing-list CLI
 ```
 
-Same history as `main`; the new branch points
+Same history as `main`: the new branch points
 at the same commit `main` points at. Now add a
 commit on the branch only:
 

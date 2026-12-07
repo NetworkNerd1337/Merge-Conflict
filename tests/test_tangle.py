@@ -16,7 +16,7 @@ FIXIT = ROOT / "labs" / "capstone" / "fix-it.sh"
 
 def _git_env(tmp_path):
     # A git identity for the commits fix-it.sh makes,
-    # via a throwaway global config, the test must not
+    # via a throwaway global config. The test must not
     # depend on (or touch) the developer's real config.
     config = tmp_path / "gitconfig"
     config.write_text(

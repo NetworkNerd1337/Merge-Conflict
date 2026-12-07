@@ -48,7 +48,7 @@ upstream	https://github.com/NetworkNerd1337/Merge-Conflict.git (push)
 
 Two remotes: `origin` is your fork, `upstream`
 is the repo you forked from. That split is the
-whole fork model, you push to your fork, and
+whole fork model. You push to your fork, and
 the PR asks upstream to take your branch.
 
 Make a branch and a real change. Fix something
@@ -121,7 +121,7 @@ would fix it. "This is wrong" is not a review.
 ## 4. Address review comments with fixup commits
 
 The author answers review comments by adding
-commits to the same branch; the PR updates
+commits to the same branch. The PR updates
 automatically. The clean way to answer a
 comment on a specific commit is a fixup commit:
 
@@ -142,7 +142,7 @@ git rebase -i --autosquash main
 
 `--autosquash` moves each fixup commit directly
 under its target and marks it `fixup`, so the
-interactive todo list is already correct; you
+interactive todo list is already correct. You
 just save and close. The result is a branch
 whose commits read as if the review never
 happened, with no "address review comments"

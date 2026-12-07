@@ -25,7 +25,7 @@ def test_every_lab_has_a_readme_with_check_your_work():
 def test_shell_scripts_have_shebangs_and_parse():
     scripts = [p for p in ROOT.rglob("*.sh") if ".git" not in p.parts]
     # The hooks have no .sh extension, so the glob above
-    # misses them, they are scripts too, and CI checks
+    # misses them. They are scripts too, and CI checks
     # them explicitly for the same reason.
     scripts += list((ROOT / "labs" / "04-hooks-automation" / "hooks").iterdir())
     assert scripts, "no shell scripts found"

@@ -27,7 +27,7 @@
 # committer, and timestamp, so running the generator
 # twice produces the same history (same hashes).
 # The fixed identity is only used for the
-# generator's own commits, it is removed from the
+# generator's own commits. It is removed from the
 # repo config at the end, so the learner's own git
 # identity applies to their commits.
 set -euo pipefail

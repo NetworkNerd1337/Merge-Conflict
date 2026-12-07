@@ -21,7 +21,7 @@ understand what happened from this paragraph alone.
 | | You started the cleanup |
 | | verify.sh passed |
 
-Times can be approximate; the order is what
+Times can be approximate. The order is what
 matters, not the clock.
 
 ## What was wrong (four things)

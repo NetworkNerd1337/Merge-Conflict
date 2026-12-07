@@ -10,7 +10,7 @@ guesses.
 > Your merge has conflicts. Your main has a bad
 > commit. A commit your teammate swears they made
 > is nowhere in the log. This series teaches you
-> to fix all three: and to build the habits that
+> to fix all three, and to build the habits that
 > would have prevented them. You run the Git
 > commands. You read the markers. You prove the
 > result with the tests.
@@ -48,7 +48,7 @@ not a scripted exercise.
 
 Labs 00 to 04 and 06 work fully offline against
 local repos. Labs 05 and the capstone run
-against your own real GitHub repo; a free
+against your own real GitHub repo. A free
 account is the only account needed, and nothing
 is paid for anywhere in the series. No Docker:
 Git is the tool.

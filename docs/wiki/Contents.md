@@ -21,7 +21,7 @@ Every page in this wiki, in reading order.
 - [Maintaining This Wiki](Maintaining-This-Wiki)
 
 The full lab steps live in the repo under
-`labs/`, these pages are summaries. Each lab
+`labs/`. These pages are summaries. Each lab
 page links to its full README.
 
 Next: [Reading Order](Reading-Order)

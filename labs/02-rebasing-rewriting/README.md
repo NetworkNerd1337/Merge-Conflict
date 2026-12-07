@@ -177,7 +177,7 @@ The commands you will actually use:
 | `fixup` | Fold into the previous commit, discard its message |
 | `drop` | Remove the commit entirely |
 
-`drop` deletes the commit's changes too; it is
+`drop` deletes the commit's changes too. It is
 gone from the branch, not stashed somewhere.
 Only drop a commit you can afford to lose.
 
@@ -301,7 +301,7 @@ git log --oneline -1
 
 (The hash is the one from your reflog, not the
 one printed here.) `cherry-pick` replays a
-commit onto your current branch; the same tool
+commit onto your current branch. The same tool
 Lab 06 uses to move one commit between branches.
 
 Now the real one. The tangled repo has a commit
@@ -343,7 +343,7 @@ Would pack tent.
 
 The flag works, and the commit is on `main`
 now. (The capstone makes you do the whole
-rescue as part of a bigger mess; this was the
+rescue as part of a bigger mess. This was the
 rehearsal.)
 
 ## Troubleshooting
@@ -352,7 +352,7 @@ rehearsal.)
   exactly like a merge conflict (Lab 01): edit
   the file, remove the markers, `git add` it,
   then `git rebase --continue`. Or bail out with
-  `git rebase --abort`, the branch returns to
+  `git rebase --abort`. The branch returns to
   before the rebase.
 - **Interactive rebase opened an editor you do
   not know**, check `git config --get
@@ -372,7 +372,7 @@ rehearsal.)
 
 ## Check your work
 
-- [ ] `git log --oneline --graph` in `trailhead-02` is a single straight line after the rebase and merge; no merge commits.
+- [ ] `git log --oneline --graph` in `trailhead-02` is a single straight line after the rebase and merge, no merge commits.
 - [ ] `git log --oneline` shows one commit "Add stove and sleeping bag to checklist", not three.
 - [ ] `git log --oneline -1` after the amend shows the typo commit with the fix already in it.
 - [ ] In `tangled-02`, `git log --oneline --grep="dry-run"` finds the commit on `main`, and `python3 app.py add tent --dry-run` prints "Would pack tent."

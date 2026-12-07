@@ -59,7 +59,7 @@ fail, the merge is clean and the failures belong
 to `main`, not to you.
 
 Next, recover the lost commit. Lab 02 taught
-you where it is; the reflog, not the log:
+you where it is: the reflog, not the log:
 
 ```bash
 git log -g --format='%H %s' | grep 'dry-run'
@@ -104,7 +104,7 @@ git diff --check
 ```
 
 `git diff --check` lists the conflict markers
-Git sees, it is the fastest way to confirm
+Git sees. It is the fastest way to confirm
 what is still unresolved.
 
 **README.md**: one hunk. `main` says the CLI
@@ -167,7 +167,7 @@ Expected output:
 2 failed, 3 passed in 0.05s
 ```
 
-Five tests now, not four; the merge brought
+Five tests now, not four. The merge brought
 in the branch's weight test, and it passes.
 The two failures are the same two from the
 baseline: the bad commit, still on `main`,
@@ -366,7 +366,7 @@ One thing that does *not* conflict, and is
 worth knowing: one side renames a file while
 the other side only edits it. Modern Git
 follows the rename and applies the edit to the
-new name on its own; the merge just works.
+new name on its own. The merge just works.
 Rename conflicts need two renames (or a rename
 against a delete), not a rename against an
 edit.
@@ -374,7 +374,7 @@ edit.
 ## 4. git mergetool
 
 So far you edited markers by hand, which is
-the skill to learn first; it is the only
+the skill to learn first. It is the only
 method that works everywhere. For a big conflict,
 a merge tool shows both sides side by side:
 
@@ -425,7 +425,7 @@ know what you are discarding:
   or already applied another way.
 - **Never take a side for a file you have not
   read.** The flags discard the other side's
-  work silently, there is no marker left to
+  work silently. There is no marker left to
   review, and `git diff` against the merge
   commit is the only trace.
 

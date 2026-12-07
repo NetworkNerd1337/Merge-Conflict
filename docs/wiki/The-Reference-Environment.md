@@ -44,7 +44,7 @@ gitGraph
 The generator is deterministic: fixed author,
 committer, and timestamps, so repeated runs
 produce the same history. With `--clean` it
-builds just the starter commit; the clean
+builds just the starter commit, the clean
 starting point Labs 00 and 01 use.
 
 ## Why real Git, not a sandbox
@@ -58,7 +58,7 @@ give it something real to chew on.
 
 Labs 00 to 04 and 06 work fully offline against
 local repos. Labs 05 and the capstone run
-against the learner's own real GitHub repo; a
+against the learner's own real GitHub repo. A
 free account is the only account needed.
 
 ## The tools

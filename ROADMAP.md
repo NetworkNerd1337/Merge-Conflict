@@ -14,7 +14,7 @@ ideas do not get lost.
   submodule is, why teams regret them, and how to
   get out of one.
 - **Bisect.** `git bisect` as the fastest way to
-  find which commit introduced a bug; a natural
+  find which commit introduced a bug: a natural
   companion to Lab 06's revert.
 
 ## Longer term

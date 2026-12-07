@@ -4,12 +4,12 @@
 # Usage: bash labs/capstone/fix-it.sh [repo-dir]
 #
 # Repo dir defaults to ./tangled-repo. Run it once,
-# on a freshly generated tangled repo, it refuses to
+# on a freshly generated tangled repo. It refuses to
 # run on a repo that is already fixed. It does the
 # four fixes the capstone teaches, in order:
 #
 #   1. Revert the bad commit on main (shared history
-#      is never rewritten, it is fixed with a new
+#      is never rewritten. It is fixed with a new
 #      commit on top).
 #   2. Recover the lost --dry-run commit from the
 #      reflog with cherry-pick.

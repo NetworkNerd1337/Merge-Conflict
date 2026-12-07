@@ -114,14 +114,14 @@ git status
 git merge --abort
 ```
 
-It conflicts in `README.md`; the capacity
+It conflicts in `README.md`. The capacity
 line against the weights line. The `app.py`
 conflict comes later, in step 3, once the
 dry-run commit is back on `main`: without it,
 `main`'s side of the `add` command has nothing
 for the branch's `--weight` flag to collide
 with. The export branch, by contrast, touches
-lines nothing else touched; it will merge
+lines nothing else touched. It will merge
 cleanly when its turn comes.
 
 ## 4. Fix it, in order
@@ -136,7 +136,7 @@ other two done.
 
 **Step 1: Revert the bad commit.** `main` is
 shared history (treat it as pushed, even
-though this repo is local; the capstone is
+though this repo is local. The capstone is
 graded on the method). Do not reset it, do not
 amend it, do not rewrite it. Revert it:
 
@@ -220,7 +220,7 @@ PASS: lost --dry-run commit is on main
 8 passed, 0 failed.
 ```
 
-If any check fails, read what it says; each
+If any check fails, read what it says. Each
 one names the problem it found. Fix that
 problem and run it again.
 
@@ -250,7 +250,7 @@ problems and how each was fixed, and what the
 team should do differently. Paste the final
 passing `verify.sh` output as evidence. The
 report is the deliverable that outlives the
-fix, the next person who opens this repo
+fix. The next person who opens this repo
 should learn from it without having to repeat
 it.
 
