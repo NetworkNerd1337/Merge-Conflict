@@ -65,6 +65,14 @@ See [Maintaining This Wiki](Maintaining-This-Wiki).
 
 The whole series is $0 and runs on a laptop. Git and GitHub's free tier are all it needs, and there is nothing to buy. The labs are here to teach, not to sell.
 
+## Answers
+
+**Spoiler warning.** `labs/capstone/fix-it.sh` is the capstone answer key. It carries out the four fixes the capstone teaches on the tangled repo, so run it only when you are stuck.
+
+Labs 01 to 06 have no answer scripts. Each lab's README walks through its own steps, so reading ahead in a lab can give those away too.
+
+Try each lab on your own first. Using these when you are truly stuck is fine.
+
 ## The series
 
 This is one of six labs in the Infrastructure Fundamentals Series. Same formula every time: one thing, built up lab by lab, on your laptop, for $0. Pick any of them, start at Lab 00, and go in order inside that repo. You don't need to have done the others first.

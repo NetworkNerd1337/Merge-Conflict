@@ -76,6 +76,14 @@ cd trailhead
 
 Then start Lab 00.
 
+## Answers
+
+**Spoiler warning.** `labs/capstone/fix-it.sh` is the capstone answer key. It carries out the four fixes the capstone teaches on the tangled repo, so run it only when you are stuck.
+
+Labs 01 to 06 have no answer scripts. Each lab's README walks through its own steps, so reading ahead in a lab can give those away too.
+
+Try each lab on your own first. Using these when you are truly stuck is fine.
+
 ## The series
 
 This is one of six labs in the Infrastructure Fundamentals Series. Same formula every time: one thing, built up lab by lab, on your laptop, for $0. Pick any of them, start at Lab 00, and go in order inside that repo. You don't need to have done the others first.
